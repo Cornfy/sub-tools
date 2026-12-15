@@ -6,11 +6,45 @@
     ],
     "filter_keywords": "重置|剩余|到期|官网|提示|域名|流量|群组",
     "regions": [
-      ["🇺🇸 美国", "美国|US|United States|🇺🇸"],
-      ["🇸🇬 新加坡", "新加坡|SG|Singapore|🇸🇬"],
-      ["🇯🇵 日本", "日本|JP|Japan|🇯🇵"],
-      ["🇭🇰 香港", "香港|HK|Hong Kong|🇭🇰"],
-      ["🇹🇼 台湾", "台湾|TW|Taiwan|🇹🇼"]
+      ["🇺🇸 美国", "美国|美國|(^|[^a-z])USA?([^a-z]|$)|United[ _-]*States|🇺🇸", "us"],
+      ["🇸🇬 新加坡", "新加坡|狮城|獅城|(^|[^a-z])SG([^a-z]|$)|Singapore|🇸🇬", "sg"],
+      ["🇯🇵 日本", "日本|(^|[^a-z])JP([^a-z]|$)|Japan|🇯🇵", "jp"],
+      ["🇰🇷 韩国", "韩国|韓國|南韩|南韓|(^|[^a-z])KR([^a-z]|$)|Korea|🇰🇷", "kr"],
+      ["🇬🇧 英国", "英国|英國|(^|[^a-z])(UK|GB)([^a-z]|$)|United[ _-]*Kingdom|Britain|🇬🇧", "gb"],
+      ["🇩🇪 德国", "德国|德國|(^|[^a-z])DE([^a-z]|$)|Germany|🇩🇪", "de"],
+      ["🇫🇷 法国", "法国|法國|(^|[^a-z])FR([^a-z]|$)|France|🇫🇷", "fr"],
+      ["🇨🇦 加拿大", "加拿大|(^|[^a-z])CA([^a-z]|$)|Canada|🇨🇦", "ca"],
+      ["🇦🇺 澳大利亚", "澳大利亚|澳大利亞|澳洲|澳大利亞|(^|[^a-z])AU([^a-z]|$)|Australia|🇦🇺", "au"],
+      ["🇳🇿 新西兰", "新西兰|新西蘭|纽西兰|紐西蘭|(^|[^a-z])NZ([^a-z]|$)|New[ _-]*Zealand|🇳🇿", "nz"],
+      ["🇳🇱 荷兰", "荷兰|荷蘭|(^|[^a-z])NL([^a-z]|$)|Netherlands|Holland|🇳🇱", "nl"],
+      ["🇨🇭 瑞士", "瑞士|(^|[^a-z])CH([^a-z]|$)|Switzerland|🇨🇭", "ch"],
+      ["🇸🇪 瑞典", "瑞典|(^|[^a-z])SE([^a-z]|$)|Sweden|🇸🇪", "se"],
+      ["🇫🇮 芬兰", "芬兰|芬蘭|(^|[^a-z])FI([^a-z]|$)|Finland|🇫🇮", "fi"],
+      ["🇳🇴 挪威", "挪威|(^|[^a-z])NO([^a-z]|$)|Norway|🇳🇴", "no"],
+      ["🇩🇰 丹麦", "丹麦|丹麥|(^|[^a-z])DK([^a-z]|$)|Denmark|🇩🇰", "dk"],
+      ["🇮🇹 意大利", "意大利|义大利|義大利|(^|[^a-z])IT([^a-z]|$)|Italy|🇮🇹", "it"],
+      ["🇪🇸 西班牙", "西班牙|(^|[^a-z])ES([^a-z]|$)|Spain|🇪🇸", "es"],
+      ["🇮🇪 爱尔兰", "爱尔兰|愛爾蘭|(^|[^a-z])IE([^a-z]|$)|Ireland|🇮🇪", "ie"],
+      ["🇵🇱 波兰", "波兰|波蘭|(^|[^a-z])PL([^a-z]|$)|Poland|🇵🇱", "pl"],
+      ["🇦🇹 奥地利", "奥地利|奧地利|(^|[^a-z])AT([^a-z]|$)|Austria|🇦🇹", "at"],
+      ["🇧🇪 比利时", "比利时|比利時|(^|[^a-z])BE([^a-z]|$)|Belgium|🇧🇪", "be"],
+      ["🇵🇹 葡萄牙", "葡萄牙|(^|[^a-z])PT([^a-z]|$)|Portugal|🇵🇹", "pt"],
+      ["🇷🇺 俄罗斯", "俄罗斯|俄羅斯|(^|[^a-z])RU([^a-z]|$)|Russia|🇷🇺", "ru"],
+      ["🇹🇷 土耳其", "土耳其|(^|[^a-z])TR([^a-z]|$)|Turkey|Türkiye|🇹🇷", "tr"],
+      ["🇮🇳 印度", "印度(?!尼西亚|尼西亞)|(^|[^a-z])IN([^a-z]|$)|India|🇮🇳", "in"],
+      ["🇹🇭 泰国", "泰国|泰國|(^|[^a-z])TH([^a-z]|$)|Thailand|🇹🇭", "th"],
+      ["🇻🇳 越南", "越南|(^|[^a-z])VN([^a-z]|$)|Viet[ _-]*Nam|🇻🇳", "vn"],
+      ["🇲🇾 马来西亚", "马来西亚|馬來西亞|大马|大馬|(^|[^a-z])MY([^a-z]|$)|Malaysia|🇲🇾", "my"],
+      ["🇮🇩 印度尼西亚", "印度尼西亚|印度尼西亞|印尼|(^|[^a-z])ID([^a-z]|$)|Indonesia|🇮🇩", "id"],
+      ["🇵🇭 菲律宾", "菲律宾|菲律賓|(^|[^a-z])PH([^a-z]|$)|Philippines|🇵🇭", "ph"],
+      ["🇦🇪 阿联酋", "阿联酋|阿聯酋|阿拉伯联合酋长国|阿拉伯聯合大公國|迪拜|杜拜|(^|[^a-z])(AE|UAE)([^a-z]|$)|United[ _-]*Arab[ _-]*Emirates|Dubai|🇦🇪", "ae"],
+      ["🇮🇱 以色列", "以色列|(^|[^a-z])IL([^a-z]|$)|Israel|🇮🇱", "il"],
+      ["🇧🇷 巴西", "巴西|(^|[^a-z])BR([^a-z]|$)|Brazil|Brasil|🇧🇷", "br"],
+      ["🇦🇷 阿根廷", "阿根廷|(^|[^a-z])AR([^a-z]|$)|Argentina|🇦🇷", "ar"],
+      ["🇿🇦 南非", "南非|(^|[^a-z])ZA([^a-z]|$)|South[ _-]*Africa|🇿🇦", "za"],
+      ["🇭🇰 香港", "香港|(^|[^a-z])HK([^a-z]|$)|Hong[ _-]*Kong|🇭🇰", "hk"],
+      ["🇲🇴 澳门", "澳门|澳門|(^|[^a-z])MO([^a-z]|$)|Macau|Macao|🇲🇴", "mo"],
+      ["🇹🇼 台湾", "台湾|台灣|臺灣|(^|[^a-z])TW([^a-z]|$)|Taiwan|🇹🇼", "tw"]
     ]
   },
   "log": {
@@ -79,7 +113,7 @@
         "server": "1.1.1.1"
       },
       {
-        "tag": "Tailscale-EP",
+        "tag": "Tailnet-DNS",
         "type": "tailscale",
         "endpoint": "🔐 tailnet",
         "accept_default_resolvers": false,
@@ -94,8 +128,8 @@
     ],
     "rules": [
       {
-        "preferred_by": ["Tailscale-EP"],
-        "server": "Tailscale-EP"
+        "preferred_by": ["Tailnet-DNS"],
+        "server": "Tailnet-DNS"
       },
       {
         "action": "predefined",
@@ -126,6 +160,7 @@
     {
       "tag": "🔐 tailnet",
       "type": "tailscale",
+      "domain_resolver": "Local-DNS",
       "hostname": "",
       "accept_routes": true,
       "exit_node": "",
@@ -166,67 +201,74 @@
       "stack": "mixed"
     }
   ],
-   "outbounds": [
+  "outbounds": [
     { "type": "direct", "tag": "🎯 直连" },
     {
       "type": "selector",
       "tag": "⚙️ 默认",
       "interrupt_exist_connections": true,
-      "outbounds": ["♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["♻️ 低延迟", "🔐 tailnet", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+    },
+    {
+      "type": "selector",
+      "tag": "🇺🇸 美国",
+      "_hide_if_empty": true,
+      "interrupt_exist_connections": true,
+      "outbounds": ["<us-proxies>"]
     },
     {
       "type": "selector",
       "tag": "🚩 国内",
       "interrupt_exist_connections": true,
-      "outbounds": ["🎯 直连", "⚙️ 默认", "♻️ 低延迟", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["🎯 直连", "⚙️ 默认"]
     },
     {
       "type": "selector",
       "tag": "🎮 游戏-!CN",
       "interrupt_exist_connections": true,
-      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<other-proxies>"]
     },
     {
       "type": "selector",
       "tag": "🤖 AI-!CN",
       "interrupt_exist_connections": true,
-      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<other-proxies>"]
     },
     {
       "type": "selector",
       "tag": "🔎 Google",
       "interrupt_exist_connections": true,
-      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<other-proxies>"]
     },
     {
       "type": "selector",
       "tag": "🍎 Apple",
       "interrupt_exist_connections": true,
-      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<other-proxies>"]
     },
     {
       "type": "selector",
       "tag": "Ⓜ️ Microsoft & GitHub",
       "interrupt_exist_connections": true,
-      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<other-proxies>"]
     },
     {
       "type": "selector",
       "tag": "✈️ Telegram",
       "interrupt_exist_connections": true,
-      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<other-proxies>"]
     },
     {
       "type": "selector",
       "tag": "🐦 Twitter",
       "interrupt_exist_connections": true,
-      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<other-proxies>"]
     },
     {
       "type": "selector",
       "tag": "🎨 Pixiv",
       "interrupt_exist_connections": true,
-      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["⚙️ 默认", "♻️ 低延迟", "🎯 直连", "<all-region-groups>", "<other-proxies>"]
     },
     {
       "type": "selector",
@@ -416,6 +458,10 @@
       },
       {
         "preferred_by": ["🔐 tailnet"],
+        "outbound": "🔐 tailnet"
+      },
+      {
+        "ip_cidr": ["100.64.0.0/10", "fd7a:115c:a1e0::/48"],
         "outbound": "🔐 tailnet"
       },
       {

@@ -16,6 +16,7 @@ Convert common proxy share links into sing-box outbounds, or inject them into a 
     - **Robust Base64**: Handles non-standard padding and URL-safe Base64 variants common in the wild.
 - **Advanced Injection System**:
     - `<all-proxies>`: Expands to all filtered physical node tags.
+    - `<other-proxies>`: Expands to nodes that match no region, in subscription order.
     - `<all-region-groups>`: Expands to all generated region group tags.
     - `<dynamic-region-groups>`: Injects actual `urltest` group objects with relative order preserved.
 
@@ -60,7 +61,7 @@ The `_extra` block controls the magic. It is automatically stripped from the fin
 
 > **⚠️ Breaking Changes in v0.3.0:**
 > 1. `sub_url` (String) has been replaced by `sub_urls` (List of [Label, URL]).
-> 2. `regions` format is now strictly `["Group Label", "Regex Pattern"]`.
+> 2. `regions` accepts `["Group Label", "Regex Pattern"]` with an optional third field for a placeholder alias.
 
 ```json
 {
@@ -72,7 +73,7 @@ The `_extra` block controls the magic. It is automatically stripped from the fin
     "filter_keywords": "Reset|Remaining|Expired|Traffic",
     "regions": [
       ["🇭🇰 Hong Kong", "Hong Kong|HK|🇭🇰"],
-      ["🇺🇸 United States", "United States|US|🇺🇸"]
+      ["🇺🇸 United States", "United States|(^|[^a-z])USA?([^a-z]|$)|🇺🇸", "us"]
     ]
   },
   "outbounds": [
@@ -80,12 +81,37 @@ The `_extra` block controls the magic. It is automatically stripped from the fin
     {
       "type": "selector",
       "tag": "⚙️ Proxy",
-      "outbounds": ["🎯 Direct", "<all-region-groups>", "<all-proxies>"]
+      "outbounds": ["🎯 Direct", "<all-region-groups>", "<other-proxies>"]
+    },
+    {
+      "type": "selector",
+      "tag": "🇺🇸 United States",
+      "_hide_if_empty": true,
+      "outbounds": ["<us-proxies>"]
     },
     "<dynamic-region-groups>"
   ]
 }
 ```
+
+A manual outbound with the same tag replaces the automatic group. Specify its
+members explicitly using `<label-proxies>` or `<alias-proxies>`.
+
+Each region uses a case-insensitive Go regular expression. The built-in
+`<other-proxies>` lists unmatched nodes directly, without creating a group.
+It expands to all nodes when no regions are defined and to nothing when
+every node matches. The built-in names `all` and `other` take precedence
+over region labels and aliases.
+
+To migrate, remove the old `["Other", "<others>", "others"]` rule and use
+`<other-proxies>` in selectors. For a separate group, define a selector with
+`"outbounds": ["<other-proxies>"]` and reference its tag explicitly.
+
+Automatic groups with no matches are omitted. Set `_hide_if_empty` to true
+to omit a manual group when no members remain. Other groups lose references
+to omitted groups in `outbounds` and `default`, including cascading removals.
+The helper field is stripped from output. Keep routing rules pointed at
+groups that always exist.
 
 ## Supported formats and limits
 
