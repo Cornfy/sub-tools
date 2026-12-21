@@ -520,13 +520,13 @@ func extractExtraControlConfigurationFromTemplate(orderedTemplate *orderedmap.Or
 
 const maximumSubscriptionResponseBodySizeInBytes = 16 << 20
 
-var subscriptionDownloadHttpClient = &http.Client{Timeout: 30 * time.Second}
+var subscriptionDownloadHttpClient = &http.Client{Timeout: 30 * time.Second, Transport: subscriptionTransport()}
 
 // 下载错误使用固定提示，避免原始 HTTP 错误泄露订阅地址中的令牌。
 func downloadRawContentFromRemoteUrl(targetUrl string) (string, error) {
 	httpClientResponse, requestError := subscriptionDownloadHttpClient.Get(targetUrl)
 	if requestError != nil {
-		return "", errors.New("订阅请求失败（网络错误或超时）")
+		return "", subscriptionRequestError(requestError)
 	}
 	defer httpClientResponse.Body.Close()
 	if httpClientResponse.StatusCode < 200 || httpClientResponse.StatusCode >= 300 {
